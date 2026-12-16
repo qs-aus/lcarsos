@@ -22,11 +22,20 @@ def main():
    assert page.locator('#screen').inner_text().strip(),route
   print(f'PASS: {len(routes)} program routes rendered without uncaught or console errors')
   page.evaluate('L.state.clearance=5')
-  examples=['open science','run diagnostics','scan sector','search crew manifest for Venn',"Computer, what are Sera's vital signs?",'Computer, reroute 5 percent power to shields','route status to helm','raise red alert','blue alert','clear alert']
+  # README is the source of truth: additions must work, not drift from a copied list.
+  command_block=re.search(
+   r'<!-- smoke-commands:start -->\s*```text\n(.*?)\n```\s*<!-- smoke-commands:end -->',
+   ROOT.joinpath('README.md').read_text(),re.S)
+  assert command_block,'README smoke command block is missing'
+  examples=[line.strip() for line in command_block[1].splitlines() if line.strip()]
+  assert len(examples)>=10,'README must retain the documented command coverage'
   for command in examples:
-   page.evaluate('(q)=>L.command(q)',command)
+   response=page.evaluate('(q)=>L.command(q)',command)
+   assert response and not any(failure in response for failure in
+    ['No matching','Access denied','denied.','rejected.','Specify a receiving']), (command,response)
    page.wait_for_timeout(25)
    if page.locator('#sequence').is_visible():page.locator('#sequence-cancel').click()
+  print(f'PASS: {len(examples)} README example commands executed at clearance 5')
   for q in ["Computer, what are Sera's vital signs?","Computer, what are Sera’s vital signs?!","please show me the vital signs for Sera.","Computer, show me Tomas Rhee's medical status."]:
    response=page.evaluate('(q)=>L.command(q)',q)
    assert ('68 bpm' in response if 'Sera' in q else '72 bpm' in response),(q,response)
