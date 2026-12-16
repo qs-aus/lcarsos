@@ -108,6 +108,25 @@ def main():
   click('destruct-abort');sequence(['ABORT-47']);assert page.evaluate('L.state.destruct===null')
   go('engineering/warp-core');click('eject');sequence(['RHEE-47',None,None]);assert not page.evaluate('L.state.coreOnline');click('restore-core')
   print('PASS: helm engagement/keypad, map controls, tactical lock/phasers/torpedoes, self-destruct/abort, core ejection')
+  # Reference-matched main screens: each renders, applies its own palette, routes from its buttons, fits a phone.
+  screens={'engineering':'engineering/warp-core','medical':'medical/biobed','tactical':'tactical/weapons','navigation':'navigation/warp','science':'science/viewscreen','astrometrics':'astrometrics/catalogue'}
+  for sid,target in screens.items():
+   go(sid+'/main');expect(page.locator('#rs-'+sid)).to_be_visible()
+   assert page.evaluate('document.body.dataset.refScreen')==sid,sid
+   assert page.evaluate("document.body.style.getPropertyValue('--blue')")!='',sid
+   page.locator(f'#rs-{sid} [data-go="{target}"]').first.click();page.wait_for_timeout(60)
+   assert page.evaluate('location.hash').endswith(target),(sid,page.evaluate('location.hash'))
+   assert 'refScreen' not in page.evaluate('Object.keys(document.body.dataset)'),sid
+   assert page.evaluate("document.body.style.getPropertyValue('--blue')")=='',sid
+  go('engineering/main');page.locator('#rs-engineering [data-a="eject"]').click();sequence(['RHEE-47',None,None]);assert not page.evaluate('L.state.coreOnline')
+  page.locator('#rs-engineering [data-a="restore-core"]').click();page.wait_for_timeout(100);assert page.evaluate('L.state.coreOnline')
+  page.set_viewport_size({'width':390,'height':844})
+  for sid in screens:
+   go(sid+'/main');page.wait_for_timeout(120)
+   assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth'),sid
+   box=page.locator(f'#rs-{sid} .rs-canvas').bounding_box();assert box['x']>=-1 and box['x']+box['width']<=391,(sid,box)
+  page.set_viewport_size({'width':1366,'height':768})
+  print('PASS: six reference main screens: render, palette applied/removed, button routing, eject/restart from engineering main, phone fit')
   go('holodeck/library');click('holo-start');sequence([None,None,None]);assert page.evaluate('L.state.holodeck')=='Orbital observatory';click('holo-end')
   go('communications/queue');fill('message-body','Local simulated hail');click('message-queue');expect(page.locator('#screen')).to_contain_text('QUEUED');click('message-process');expect(page.locator('#screen')).to_contain_text('SIMULATED DELIVERY')
   go('communications/combadge');click('combadge-toggle');fill('combadge-message','Bridge to away team');click('combadge-send');assert page.evaluate('L.state.messages[0].status')=='CHANNEL ROUTED';click('combadge-toggle')
