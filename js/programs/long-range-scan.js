@@ -6,6 +6,6 @@
   else L.screen(panel('Sensor analysis archive',`<div class="actions">${btn('RUN NEW SWEEP','sensor-scan')}</div><div class="record-list">${L.search('','scan').filter(r=>r.clearance<=S.clearance).map(r=>`<article class="record"><h4>${L.esc(r.title)}</h4><small>${L.esc(r.date)}</small><p>${L.esc(r.body)}</p></article>`).join('')||'<p>No scans yet. Initiate a sweep to create an analysis record.</p>'}</div>`,'blue'));
   if(L.$('#sensor-sweep'))L.canvas('sensor-sweep','scan');
  });
- L.on('sensor-scan',()=>{const r=L.scan();if(r){const out=L.$('#scan-output');if(out)out.textContent=r.body;else L.render()}});
+ L.on('sensor-scan',()=>{const mode=L.val('scan-mode')||'Passive',range=Number(L.val('scan-range')||12.4);if(!Number.isFinite(range)||range<=0||range>100)throw Error('Scan range must be above 0 and at most 100 light-years.');const r=L.scan();if(r){r.body+=' Scan mode: '+mode+'. Selected range: '+range+' LY.';L.save('archive',L.state.localRecords);const out=L.$('#scan-output');if(out)out.textContent=r.body;else L.render()}});
  L.on('sensor-calibrate',()=>{if(L.guard(2))L.notify('Sensor phase alignment calibrated. Resolution 99.4%.','SCI')});L.on('contact-analyse',b=>{const name=b.closest('.record').querySelector('h4').textContent;L.note(name+' analysis','Spectral analysis complete. Stellar contact; no tactical signature.','scan',2);L.notify(name+' analysis saved.','SCI')});
 })();

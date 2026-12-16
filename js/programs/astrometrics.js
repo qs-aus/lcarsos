@@ -8,7 +8,7 @@
   detail();
  });
  function detail(){const d=L.$('#star-detail');if(!d)return;d.innerHTML=`<h4>${selected.name.toUpperCase()}</h4><div class="planet"></div>${row('SPECTRAL CLASS',selected.class)}${row('DISTANCE',selected.distance.toLocaleString()+' LY')}${row('POPULATION',selected.pop)}${row('PLANETS',selected.planets)}${row('SCAN RESOLUTION','92.4%')}${L.meter(92)}`}
- L.on('map-in',()=>map?.zoom(1.2));L.on('map-out',()=>map?.zoom(.8));L.on('map-reset',()=>map?.reset());L.on('map-scan',()=>L.go('long-range-scan'));
+ L.on('map-in',()=>map?.zoom(1.2));L.on('map-out',()=>map?.zoom(.8));L.on('map-reset',()=>map?.reset());L.on('map-scan',()=>{map?.overlay();L.notify('Long-range sensor overlay toggled.','SCI')});
  L.on('star-select',()=>{selected=L.stars.find(s=>s.name===L.val('star-select'))||selected;detail()});L.on('star-scan',()=>{const r=L.scan();if(r)L.notify(`${selected.name}: ${selected.planets} planets resolved. Detailed record saved.`,'SCI')});
  L.on('star-course',()=>{S.destination=selected.name;S.distance=selected.distance;L.go('navigation/plot');L.notify('Stellar coordinates sent to helm. Confirm course before engaging.','NAV')});L.on('open-helm',()=>L.go('navigation'));
 })();

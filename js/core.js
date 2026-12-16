@@ -8,15 +8,18 @@ window.L = (() => {
  const savedPower=read('power-routes',defaultPower);
  const validPower=p=>p&&Object.keys(p).sort().join()===Object.keys(defaultPower).sort().join()&&Object.values(p).every(x=>Number.isInteger(x)&&x>=0)&&Object.values(p).reduce((a,b)=>a+b,0)===100&&p.lifeSupport>=20;
  let storedArchive=read('archive',[]);
+ const boundedArray=(x,n)=>Array.isArray(x)?x.filter(v=>v&&typeof v==='object').slice(0,n):[];
+ const safeFiles=x=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).filter(([k,v])=>/^\/[a-zA-Z0-9_\-/. ]+$/.test(k)&&!k.includes('..')&&typeof v==='string'&&v.length<=100000).slice(0,200)):{'/notes/welcome.txt':'Welcome aboard the USS Wayfarer.'};
+ const stationState=read('stations',{});
  const state={
   clearance:Math.min(5,Math.max(1,Number(read('clearance',5))||5)),
   theme:read('theme','voyager')==='tng'?'tng':'voyager', volume:Math.min(1,Math.max(0,Number(read('volume',.4))||0)),
   muted:!!read('muted',false),alert:'normal',power:validPower(savedPower)?savedPower:{...defaultPower},
-  localRecords:Array.isArray(storedArchive)?storedArchive.slice(0,1000):[],stations:read('stations',{}),
+  localRecords:boundedArray(storedArchive,1000).filter(x=>typeof x.id==='string'&&typeof x.title==='string'&&typeof x.body==='string'&&typeof x.summary==='string'&&Number.isInteger(x.clearance)&&x.clearance>=1&&x.clearance<=5),stations:stationState&&typeof stationState==='object'&&!Array.isArray(stationState)?stationState:{},
   shields:[100,100,100,100,100,100],coreOnline:true,containment:99.8,intermix:50,warp:6.2,
   heading:38,mark:4,destination:'Kestrel',distance:12.4,engaged:false,cursor:{x:50,y:50},scans:[],
-  messages:read('messages',[]),files:read('files',{'/notes/welcome.txt':'Welcome aboard the USS Wayfarer.\nType help in Terminal for available commands.'}),
-  personal:read('personal',[]),logs:[],holodeck:null,emh:false,channel:null,speech:false,destruct:null,damage:{},target:null,torpedoes:38,phaser:100,
+  messages:boundedArray(read('messages',[]),200).filter(x=>typeof x.to==='string'&&typeof x.body==='string'),files:safeFiles(read('files',{'/notes/welcome.txt':'Welcome aboard the USS Wayfarer.\nType help in Terminal for available commands.'})),
+  personal:boundedArray(read('personal',[]),500).filter(x=>typeof x.title==='string'&&typeof x.body==='string'),logs:[],holodeck:null,emh:false,channel:null,speech:false,destruct:null,damage:{},target:null,torpedoes:38,phaser:100,
   chat:[{who:'COMPUTER',text:'Computer online. Awaiting your request. Ship operations and crew are fictional; external sources are identified when used.'}]
  };
  const programs={},handlers={},cleanups=[];let route={id:'home',sub:''},toastTimer,seq=null,focused=null;
@@ -28,7 +31,7 @@ window.L = (() => {
  const audio={ctx:null,buffers:{},ready:null,events:[],
   async init(){if(this.ready)return this.ready;this.ready=(async()=>{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;this.ctx=new A();await this.ctx.resume();for(const name of ['LCARSLoad','Terminate']){try{const bytes=Uint8Array.from(atob(LCARS_AUDIO[name]),c=>c.charCodeAt(0));this.buffers[name]=await this.ctx.decodeAudioData(bytes.buffer)}catch{toast('Audio decoding unavailable; visual confirmations remain active.')}}})();return this.ready},
   play(name='LCARSLoad',rate=1,duration=.065,delay=0,offset=.02){this.events.push({name,rate,duration});if(this.events.length>100)this.events.shift();if(state.muted||!this.ctx||!this.buffers[name])return;const s=this.ctx.createBufferSource(),g=this.ctx.createGain();s.buffer=this.buffers[name];s.playbackRate.value=rate;const t=this.ctx.currentTime+delay;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(state.volume*.55,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+duration);s.connect(g);g.connect(this.ctx.destination);s.start(t,Math.min(offset,s.buffer.duration/3),Math.min(duration*rate,s.buffer.duration-offset));s.stop(t+duration+.02)},
-  chirp(step=0){this.play('LCARSLoad',.95+step*.19,.055)},
+  chirp(step=null){this.play('LCARSLoad',step===null?.9+Math.random()*.22:.95+step*.19,.055)},
   confirm(){[1,1.25,1.5].forEach((r,i)=>this.play('LCARSLoad',r,.13,i*.055))},
   deny(){this.play('LCARSLoad',.45,.23)},
   cancel(){this.play('Terminate',.8,.4)},
@@ -37,7 +40,7 @@ window.L = (() => {
  function cancelSequence(){if(!seq)return;seq=null;$('#sequence').close();audio.cancel();notify('Command sequence cancelled. No changes applied.','AUTH')}
  function sequence(title,steps,done,level=1){if(!guard(level))return;seq={title,steps,done,level,index:0,values:[]};$('#sequence-title').textContent=title;stepView();$('#sequence').showModal()}
  function stepView(){const s=seq.steps[seq.index];$('#sequence-count').textContent=`${seq.index+1} / ${seq.steps.length}`;$('#sequence-error').textContent='';$('#sequence-step').innerHTML=`<p>${esc(s.label)}</p>${s.options?`<label for="sequence-value">SELECT</label><select id="sequence-value">${s.options.map(v=>`<option value="${esc(Array.isArray(v)?v[0]:v)}">${esc(Array.isArray(v)?v[1]:v)}</option>`).join('')}</select>`:s.input?`<label for="sequence-value">${esc(s.hint||'AUTHORISATION CODE')}</label><input id="sequence-value" autocomplete="off" value="${esc(s.value||'')}" ${s.type==='number'?'type="number"':''}>`:''}${s.note?`<div class="sequence-codes">${esc(s.note)}</div>`:''}`;$('#sequence-next').textContent=seq.index===seq.steps.length-1?'AUTHORISE / EXECUTE':'CONFIRM / NEXT';setTimeout(()=>($('#sequence-value')||$('#sequence-next')).focus(),20)}
- $('#sequence-form').addEventListener('submit',e=>{e.preventDefault();if(!seq)return;const v=$('#sequence-value')?.value??'confirmed',s=seq.steps[seq.index];try{if(s.validate&&!s.validate(v,seq.values))throw Error(s.error||'Incorrect entry. Check the displayed authorisation code.');seq.values.push(v);audio.chirp(seq.index+1);if(++seq.index<seq.steps.length){stepView();return}const completed=seq;seq=null;$('#sequence').close();if(!guard(completed.level))return;completed.done(completed.values);audio.confirm()}catch(err){audio.deny();$('#sequence-error').textContent=err.message}});
+ $('#sequence-form').addEventListener('submit',e=>{e.preventDefault();if(!seq)return;const v=$('#sequence-value')?.value??'confirmed',s=seq.steps[seq.index];try{if(s.validate&&!s.validate(v,seq.values))throw Error(s.error||'Incorrect entry. Check the displayed authorisation code.');seq.values.push(v);audio.chirp(seq.index+1);if(++seq.index<seq.steps.length){stepView();return}const completed=seq;seq=null;$('#sequence').close();if(!guard(completed.level))return;completed.done(completed.values);audio.confirm()}catch(err){audio.deny();if(seq)$('#sequence-error').textContent=err.message;else notify(err.message,'ERROR')}});
  $('#sequence-cancel').onclick=cancelSequence;$('#sequence').addEventListener('cancel',e=>{e.preventDefault();cancelSequence()});
  function register(id,name,section,tabs,render){programs[id]={name,section,tabs,render}}
  function go(path){const next='#/'+path;if(location.hash===next)render();else location.hash=next}
@@ -52,6 +55,7 @@ window.L = (() => {
  const input=(id,label,value='',type='text')=>`<label for="${id}">${label}</label><input id="${id}" type="${type}" value="${esc(value)}">`;
  const select=(id,label,items,value)=>`<label for="${id}">${label}</label><select id="${id}">${items.map(x=>{const [v,n]=Array.isArray(x)?x:[x,x];return `<option value="${esc(v)}" ${v===value?'selected':''}>${esc(n)}</option>`}).join('')}</select>`;
  const field=(id,label,value='')=>`<label for="${id}">${label}</label><textarea id="${id}">${esc(value)}</textarea>`;
+ document.addEventListener('input',e=>{if(e.target.id==='volume')e.target.setAttribute('aria-valuetext',e.target.value+' percent')});
  const val=id=>$('#'+id)?.value||'';
  function download(name,text,type='text/plain'){const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
  function records(){return [...LCARS_SEED,...state.localRecords]}

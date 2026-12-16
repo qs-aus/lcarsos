@@ -12,7 +12,7 @@
    const name=n.replace(/^(open|show|go to|switch to|navigate to)\s+(the\s+)?/,'').replace(/\s+(console|screen|station)$/,'');
    const aliases={overview:'home',status:'home',systems:'engineering','system control':'engineering',science:'science',archive:'database',archives:'database',data:'database',stations:'stations',terminals:'terminal',helm:'navigation',comms:'communications','ship computer':'computer','crew manifest':'crew','molecular analysis':'molecular','long range scan':'long-range-scan','personal log':'personal-log','system monitor':'system-monitor','access terminal':'access-terminal'};
    const id=aliases[name]||Object.keys(L.programs).find(k=>k===name.replace(/ /g,'-')||L.programs[k].name.toLowerCase()===name);
-   if(id){L.go(id);return L.reply(`${L.programs[id].name} selected.`)}
+   if(id&&L.programs[id]){L.go(id);return L.reply(`${L.programs[id].name} selected.`)}
   }
   if(/my clearance|who am i|operator profile/.test(n))return L.reply(`Active simulated training clearance: level ${S.clearance}. Not real authentication.`);
   if(/reroute|transfer.*power|power.*transfer/.test(n)){const target=/to (?:the )?(shields?)/.test(n)?'shields':/to (?:the )?sensors?/.test(n)?'sensors':/to (?:the )?life support/.test(n)?'lifeSupport':/to (?:the )?(warp|propulsion)/.test(n)?'propulsion':null;if(!target)return L.reply('Specify a receiving subsystem: shields, propulsion, sensors or life support.');if(!guard(3))return L.reply('Power transfer denied. Clearance 3 required.');const amt=+(n.match(/(\d+)\s*(?:percent|by)/)?.[1]||n.match(/by (\d+)/)?.[1]||5);L.powerSequence(target,amt);return L.reply('Power transfer staged. Confirm source, destination, amount and final authorisation.')}
