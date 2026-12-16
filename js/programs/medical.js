@@ -6,11 +6,13 @@
     "SICKBAY / MEDICAL",
     "MEDICAL OPERATIONS / DECK 07",
     [
+      ["main", "Biomedical scan"],
       ["biobed", "Biobed"],
       ["records", "Medical records"],
       ["emh", "EMH matrix"],
     ],
     (sub) => {
+      if (sub === "main" && L.refScreen.show("medical")) return;
       if (sub === "biobed") {
         const authorized = S.clearance >= 4;
         L.screen(

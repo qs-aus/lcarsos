@@ -6,11 +6,13 @@
     "SCIENCE / VISUAL SENSORS",
     "SENSOR ARRAY / DECK 08",
     [
+      ["main", "Science II"],
       ["viewscreen", "Viewscreen"],
       ["spectral", "Spectral analysis"],
       ["survey", "Field survey"],
     ],
     (sub) => {
+      if (sub === "main" && L.refScreen.show("science")) return;
       if (sub === "viewscreen")
         L.screen(
           `<div class="grid">${L.panel("Forward visual sensors", `<div class="canvas-wrap"><canvas class="display" id="visual-field" aria-label="Animated simulated starfield"></canvas><div class="canvas-caption">FORWARD / ${magnification}× / ${filter.toUpperCase()}</div></div><div class="actions">${L.btn("MAGNIFY +", "visual-plus")}${L.btn("MAGNIFY −", "visual-minus")}${L.btn("CAPTURE FRAME", "visual-capture")}</div>`, "blue")}${L.panel("Sensor controls", `${L.select("visual-filter", "Spectral filter", ["Optical", "Infrared", "Ultraviolet", "Subspace"], filter)}<div class="actions">${L.btn("APPLY FILTER", "visual-filter")}${L.btn("LONG RANGE SCAN", "science-scan")}${L.btn("MOLECULAR ANALYSIS", "science-molecule")}</div>${L.row("RESOLUTION", "4096 × 2160 / SIM")}${L.row("MAGNIFICATION", magnification + "×")}<small>Procedural starfield, not a live camera feed. Captures are stored as local analysis notes.</small>`)}</div>`,

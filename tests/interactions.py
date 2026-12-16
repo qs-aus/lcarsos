@@ -49,6 +49,7 @@ def main():
   page.locator('#command-form button[type=submit]').click()
   expect(page.locator('#toast')).to_contain_text('68 bpm')
   page.locator('#rail-nav [data-go="engineering"]').click()
+  expect(page.locator('#rs-engineering')).to_be_visible();go('engineering/warp-core')
   page.locator('#intermix').focus();page.locator('#intermix').press('ArrowRight');click('intermix')
   assert page.evaluate('L.state.intermix')==51
   click('fluctuate');assert page.evaluate('L.state.containment')<99

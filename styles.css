@@ -1757,3 +1757,58 @@ body[data-alert="yellow"] {
   transform: perspective(600px) rotateX(18deg) scale(0.95);
   filter: hue-rotate(20deg) brightness(1.2);
 }
+
+/* Reference-matched main consoles (js/screens.js) */
+.rs-stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+}
+.rs-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  overflow: hidden;
+}
+.rs-svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  font-family: Antonio, "Arial Narrow", "Liberation Sans Narrow", sans-serif;
+}
+.rs-svg text {
+  font-family: inherit;
+}
+.rs-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.rs-hit {
+  position: absolute;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  transition: background 0.1s;
+}
+.rs-hit:hover {
+  filter: none;
+  background: rgba(255, 255, 255, 0.16);
+}
+.rs-hit:active,
+.rs-hit.rs-flash {
+  transform: none;
+  background: rgba(255, 255, 255, 0.4);
+}
+.rs-hit:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
