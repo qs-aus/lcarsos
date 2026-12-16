@@ -1,46 +1,168 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><title>LCARS OS · USS Wayfarer</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css"></head>
-<body data-theme="voyager">
-<a class="skip" href="#workspace">SKIP TO CONSOLE</a>
-<div id="boot" class="overlay"><div class="boot-content"><svg viewBox="0 0 200 200" class="emblem" aria-label="Original exploration emblem"><circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 9"/><path d="M100 25 157 164 100 127 43 164Z" fill="none" stroke="currentColor" stroke-width="7"/><path d="m100 58 9 30 31 2-25 19 8 30-23-19-24 19 9-30-25-19 31-2Z" fill="currentColor"/></svg><h1>LCARS <span>OS</span></h1><p>LIBRARY COMPUTER ACCESS / RETRIEVAL SYSTEM</p><p id="boot-text">COMMAND NETWORK · USS WAYFARER · NX-74209</p><div class="boot-progress"><i></i></div><button id="initialise">TOUCH TO INITIALISE <b>47</b></button><small>LOCAL STARSHIP SIMULATION · SOUND ENABLED ON TOUCH</small></div></div>
-<div id="standby" class="overlay" hidden><div class="standby-drift"><div class="standby-clock">00:00:00</div><h2>LCARS · STANDBY</h2><button data-a="resume">RESUME OPERATIONS <b>01</b></button></div></div>
-<div class="console-shell">
- <header class="masthead"><div class="corner-cap"><span>LCARS</span><strong>47</strong></div><div class="ship-title"><h1>U.S.S. WAYFARER</h1><div id="header-time">COMMAND NETWORK</div></div><nav class="global-nav" aria-label="Console controls"><button data-go="home">MAIN</button><button data-a="suspend">SUSPEND</button><button data-a="fullscreen">FULL SCREEN</button><button data-a="theme">THEME</button><button data-go="computer">COMMAND</button><button data-go="settings">STATUS</button></nav></header>
- <div class="top-elbow"><span></span><i></i><i></i><i></i><i></i><em>COMPUTER ACCESS  •  74209</em></div>
- <button class="mobile-menu" data-a="menu" aria-expanded="false">STATION MENU ▾</button>
- <aside class="rail"><div class="rail-head">02-4548</div><nav id="rail-nav" aria-label="Primary stations"></nav><div class="rail-fill"><span>−2960456</span></div><button data-go="settings/access">ACCESS <b id="clearance-label">05</b></button><div class="rail-end">LCARS / 01</div></aside>
- <main id="workspace" tabindex="-1"><div class="page-heading"><div><span id="section-label">COMMAND / BRIDGE</span><h2 id="page-title">MASTER SITUATION DISPLAY</h2></div><button id="condition" data-go="tactical/alerts">CONDITION GREEN <b>00</b></button></div><nav id="subnav" aria-label="Program sections"></nav><div id="screen"></div></main>
- <footer class="command-dock"><div class="dock-cap">47</div><form id="command-form"><label for="command-input">COMPUTER ACCESS</label><input id="command-input" autocomplete="off" placeholder='Computer, report ship status…' maxlength="300"><button type="submit">EXECUTE</button><button type="button" data-a="voice">MIC</button><button type="button" data-a="keyboard">KEYS</button></form><div id="ticker">SYSTEM INITIALISATION COMPLETE</div></footer>
-</div>
-<div id="toast" role="status"></div><dialog id="sequence"><form method="dialog" id="sequence-form"><div class="sequence-bar">COMMAND AUTHORISATION <span id="sequence-count"></span></div><h2 id="sequence-title"></h2><div id="sequence-step"></div><p id="sequence-error" role="alert"></p><div class="actions"><button type="button" id="sequence-cancel">CANCEL</button><button type="submit" id="sequence-next">CONFIRM</button></div><small>TRAINING SIMULATION · NO REAL SHIP SYSTEMS</small></form></dialog>
-<div id="keyboard-panel" hidden></div>
-<script src="js/data.js"></script><script src="js/sound-data.js"></script><script src="js/core.js"></script><script src="js/visuals.js"></script><script src="js/commands.js"></script>
-<script src="js/programs/access-terminal.js"></script>
-<script src="js/programs/astrometrics.js"></script>
-<script src="js/programs/blackjack.js"></script>
-<script src="js/programs/calculator.js"></script>
-<script src="js/programs/chronometer.js"></script>
-<script src="js/programs/communications.js"></script>
-<script src="js/programs/computer.js"></script>
-<script src="js/programs/crew.js"></script>
-<script src="js/programs/database.js"></script>
-<script src="js/programs/engineering.js"></script>
-<script src="js/programs/files.js"></script>
-<script src="js/programs/holodeck.js"></script>
-<script src="js/programs/home.js"></script>
-<script src="js/programs/long-range-scan.js"></script>
-<script src="js/programs/medical.js"></script>
-<script src="js/programs/molecular.js"></script>
-<script src="js/programs/navigation.js"></script>
-<script src="js/programs/personal-log.js"></script>
-<script src="js/programs/science.js"></script>
-<script src="js/programs/settings.js"></script>
-<script src="js/programs/sketchpad.js"></script>
-<script src="js/programs/standby.js"></script>
-<script src="js/programs/stations.js"></script>
-<script src="js/programs/system-monitor.js"></script>
-<script src="js/programs/tactical.js"></script>
-<script src="js/programs/terminal.js"></script>
-<script src="js/programs/tri-grid.js"></script>
-<script src="js/programs/web-viewer.js"></script>
-<script src="app.js"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <title>LCARS OS · USS Wayfarer</title>
+    <link rel="icon" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="voyager">
+    <a class="skip" href="#workspace">SKIP TO CONSOLE</a>
+    <div id="boot" class="overlay">
+      <div class="boot-content">
+        <svg
+          viewBox="0 0 200 200"
+          class="emblem"
+          aria-label="Original exploration emblem"
+        >
+          <circle
+            cx="100"
+            cy="100"
+            r="88"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-dasharray="5 9"
+          />
+          <path
+            d="M100 25 157 164 100 127 43 164Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="7"
+          />
+          <path
+            d="m100 58 9 30 31 2-25 19 8 30-23-19-24 19 9-30-25-19 31-2Z"
+            fill="currentColor"
+          />
+        </svg>
+        <h1>LCARS <span>OS</span></h1>
+        <p>LIBRARY COMPUTER ACCESS / RETRIEVAL SYSTEM</p>
+        <p id="boot-text">COMMAND NETWORK · USS WAYFARER · NX-74209</p>
+        <div class="boot-progress"><i></i></div>
+        <button id="initialise">TOUCH TO INITIALISE <b>47</b></button
+        ><small>LOCAL STARSHIP SIMULATION · SOUND ENABLED ON TOUCH</small>
+      </div>
+    </div>
+    <div id="standby" class="overlay" hidden>
+      <div class="standby-drift">
+        <div class="standby-clock">00:00:00</div>
+        <h2>LCARS · STANDBY</h2>
+        <button data-a="resume">RESUME OPERATIONS <b>01</b></button>
+      </div>
+    </div>
+    <div class="console-shell">
+      <header class="masthead">
+        <div class="corner-cap"><span>LCARS</span><strong>47</strong></div>
+        <div class="ship-title">
+          <h1>U.S.S. WAYFARER</h1>
+          <div id="header-time">COMMAND NETWORK</div>
+        </div>
+        <nav class="global-nav" aria-label="Console controls">
+          <button data-go="home">MAIN</button
+          ><button data-a="suspend">SUSPEND</button
+          ><button data-a="fullscreen">FULL SCREEN</button
+          ><button data-a="theme">THEME</button
+          ><button data-go="computer">COMMAND</button
+          ><button data-go="settings">STATUS</button>
+        </nav>
+      </header>
+      <div class="top-elbow">
+        <span></span><i></i><i></i><i></i><i></i
+        ><em>COMPUTER ACCESS • 74209</em>
+      </div>
+      <button class="mobile-menu" data-a="menu" aria-expanded="false">
+        STATION MENU ▾
+      </button>
+      <aside class="rail">
+        <div class="rail-head">02-4548</div>
+        <nav id="rail-nav" aria-label="Primary stations"></nav>
+        <div class="rail-fill"><span>−2960456</span></div>
+        <button data-go="settings/access">
+          ACCESS <b id="clearance-label">05</b>
+        </button>
+        <div class="rail-end">LCARS / 01</div>
+      </aside>
+      <main id="workspace" tabindex="-1">
+        <div class="page-heading">
+          <div>
+            <span id="section-label">COMMAND / BRIDGE</span>
+            <h2 id="page-title">MASTER SITUATION DISPLAY</h2>
+          </div>
+          <button id="condition" data-go="tactical/alerts">
+            CONDITION GREEN <b>00</b>
+          </button>
+        </div>
+        <nav id="subnav" aria-label="Program sections"></nav>
+        <div id="screen"></div>
+      </main>
+      <footer class="command-dock">
+        <div class="dock-cap">47</div>
+        <form id="command-form">
+          <label for="command-input">COMPUTER ACCESS</label
+          ><input
+            id="command-input"
+            autocomplete="off"
+            placeholder="Computer, report ship status…"
+            maxlength="300"
+          /><button type="submit">EXECUTE</button
+          ><button type="button" data-a="voice">MIC</button
+          ><button type="button" data-a="keyboard">KEYS</button>
+        </form>
+        <div id="ticker">SYSTEM INITIALISATION COMPLETE</div>
+      </footer>
+    </div>
+    <div id="toast" role="status"></div>
+    <dialog id="sequence">
+      <form method="dialog" id="sequence-form">
+        <div class="sequence-bar">
+          COMMAND AUTHORISATION <span id="sequence-count"></span>
+        </div>
+        <h2 id="sequence-title"></h2>
+        <div id="sequence-step"></div>
+        <p id="sequence-error" role="alert"></p>
+        <div class="actions">
+          <button type="button" id="sequence-cancel">CANCEL</button
+          ><button type="submit" id="sequence-next">CONFIRM</button>
+        </div>
+        <small>TRAINING SIMULATION · NO REAL SHIP SYSTEMS</small>
+      </form>
+    </dialog>
+    <div id="keyboard-panel" hidden></div>
+    <script src="js/data.js"></script>
+    <script src="js/sound-data.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/visuals.js"></script>
+    <script src="js/commands.js"></script>
+    <script src="js/programs/access-terminal.js"></script>
+    <script src="js/programs/astrometrics.js"></script>
+    <script src="js/programs/blackjack.js"></script>
+    <script src="js/programs/calculator.js"></script>
+    <script src="js/programs/chronometer.js"></script>
+    <script src="js/programs/communications.js"></script>
+    <script src="js/programs/computer.js"></script>
+    <script src="js/programs/crew.js"></script>
+    <script src="js/programs/database.js"></script>
+    <script src="js/programs/engineering.js"></script>
+    <script src="js/programs/files.js"></script>
+    <script src="js/programs/holodeck.js"></script>
+    <script src="js/programs/home.js"></script>
+    <script src="js/programs/long-range-scan.js"></script>
+    <script src="js/programs/medical.js"></script>
+    <script src="js/programs/molecular.js"></script>
+    <script src="js/programs/navigation.js"></script>
+    <script src="js/programs/personal-log.js"></script>
+    <script src="js/programs/science.js"></script>
+    <script src="js/programs/settings.js"></script>
+    <script src="js/programs/sketchpad.js"></script>
+    <script src="js/programs/standby.js"></script>
+    <script src="js/programs/stations.js"></script>
+    <script src="js/programs/system-monitor.js"></script>
+    <script src="js/programs/tactical.js"></script>
+    <script src="js/programs/terminal.js"></script>
+    <script src="js/programs/tri-grid.js"></script>
+    <script src="js/programs/web-viewer.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

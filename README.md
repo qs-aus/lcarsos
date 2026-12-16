@@ -20,36 +20,36 @@ Touch **INITIALISE** to boot and unlock Web Audio. No microphone permission is r
 
 Every program has working controls; most have multiple hash-routed sections.
 
-| Program | Sections / operations |
-| --- | --- |
-| Master Situation Display | Live local clock/date/stardate, simulated ship resource bars, clickable SVG deck cross-section, program directory, operations ticker |
-| Engineering | Animated warp core, intermix adjustment, containment fluctuation/recovery, three-stage ejection, power/EPS transfers, six shield facings, deflector calibration, structural fields, bio-neural nodes, damage-team dispatch, diagnostics |
-| Computer | Local command/request interface, conversation history, STAPI/Wikipedia/weather sources, actual uplink reachability tests, opt-in wake-word recognition, speech synthesis, audio controls |
-| Astrometrics | Pannable/zoomable canvas map, star selection, planet/system metadata, long-range overlay, stellar catalogue, course analysis and handoff to helm |
-| Long Range Scan | Animated sweep, active/passive mode and range, contact analysis, locally archived scan reports |
-| Navigation / Helm | Destination/heading/mark/warp plotting, staged engagement, all stop, TNG/Voyager warp approximation and travel calculator, six-digit coordinate keypad, d-pad / arrow keys |
-| Tactical | Six-facing shields, staged target locks and weapon firing, phaser capacitor / torpedo inventory, green/yellow/red/blue conditions, three-officer self-destruct training countdown and abort |
-| Sickbay / Medical | Patient selector, protected vitals, animated illustrative biobed ECG, clearance-gated clinical records, EMH activation and protocols |
-| LCARS Database | Original personnel/medical/systems/mission/facilities/technical indexes, query and record viewer, computer-core notes, live STAPI character/episode/series retrieval, explicit metadata saving, validated JSON import/export |
-| Molecular Analysis | Rotating/pauseable water, methane, carbon dioxide and benzene ball-and-stick models; composition, bond angles, illustrative spectroscopy, analysis archiving |
-| Communications | Hailing frequencies, identification, persistent local message queue with simulated delivery, combadge voice/data routing, relay selection/calibration |
-| Science / Visual Sensors | Animated procedural viewscreen, magnification, spectral filters, frame metadata capture, spectral analysis and field-tricorder surveys |
-| Holodeck | Five programs, staged program start, end/arch controls, matrix resolution/recompile, safety interlock authorisation |
-| Chronometer | Local/world clocks with IANA time zones, bidirectional stardate conversion, countdown timers and future alarms |
-| Calculator | Safe parsed scientific arithmetic, powers, factorial, percent, trig, roots/logs, degree/radian switch, answer/memory, history |
-| Sketchpad | Touch/mouse drawing, seven LCARS colors, stroke width, eraser, undo, clear, local save/reload and PNG export |
-| Files | Browser-local virtual text filesystem, create/open/edit/save/rename, staged deletion, text downloads |
-| Terminal | `help`, `ls`, `cat`, `touch`, `write`, `rm`, `clear`, `date`, `whoami`; shared virtual files, command history and ship commands; no eval or real OS shell |
-| System Monitor | Measured FPS, JS heap when available, logical cores, approximate device memory, connection data, optional battery telemetry, browser capabilities, operations log/export |
-| Tri-Grid | Solvable 5×5 Lights Out strategy puzzle, move count, five difficulty levels, saved best score |
-| Blackjack | Shuffled 52-card rounds, ace handling, hit/stand/double, dealer stands on 17, local training credits, rules |
-| Web Viewer | HTTPS URL bar, sandboxed iframe, external-tab fallback, persistent bookmarks; many sites block framing |
-| Personal Log | Stardate-stamped entries, optional one-phrase dictation, archive/deletion, JSON export |
-| Crew Manifest | Clearance-filtered fictional crew directory, duty assignments and search |
-| Access Terminal | On-screen F1–F12, alphanumeric, punctuation, numeric and directional keys; inserts into the last focused input, shortcuts reference |
-| Command Network | Original bridge/PADD/tricorder/desk endpoints, clearance-checked station commands and console profile reassignment |
-| Standby | Slowly drifting clock, suspend/resume, microphone shutdown |
-| Status / Settings | Clearances 1–5 with staged officer login, theme, mute/volume, diagnostic links, shutdown/reinitialisation, attribution |
+| Program                  | Sections / operations                                                                                                                                                                                                                   |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Master Situation Display | Live local clock/date/stardate, simulated ship resource bars, clickable SVG deck cross-section, program directory, operations ticker                                                                                                    |
+| Engineering              | Animated warp core, intermix adjustment, containment fluctuation/recovery, three-stage ejection, power/EPS transfers, six shield facings, deflector calibration, structural fields, bio-neural nodes, damage-team dispatch, diagnostics |
+| Computer                 | Local command/request interface, conversation history, STAPI/Wikipedia/weather sources, actual uplink reachability tests, opt-in wake-word recognition, speech synthesis, audio controls                                                |
+| Astrometrics             | Pannable/zoomable canvas map, star selection, planet/system metadata, long-range overlay, stellar catalogue, course analysis and handoff to helm                                                                                        |
+| Long Range Scan          | Animated sweep, active/passive mode and range, contact analysis, locally archived scan reports                                                                                                                                          |
+| Navigation / Helm        | Destination/heading/mark/warp plotting, staged engagement, all stop, TNG/Voyager warp approximation and travel calculator, six-digit coordinate keypad, d-pad / arrow keys                                                              |
+| Tactical                 | Six-facing shields, staged target locks and weapon firing, phaser capacitor / torpedo inventory, green/yellow/red/blue conditions, three-officer self-destruct training countdown and abort                                             |
+| Sickbay / Medical        | Patient selector, protected vitals, animated illustrative biobed ECG, clearance-gated clinical records, EMH activation and protocols                                                                                                    |
+| LCARS Database           | Original personnel/medical/systems/mission/facilities/technical indexes, query and record viewer, computer-core notes, live STAPI character/episode/series retrieval, explicit metadata saving, validated JSON import/export            |
+| Molecular Analysis       | Rotating/pauseable water, methane, carbon dioxide and benzene ball-and-stick models; composition, bond angles, illustrative spectroscopy, analysis archiving                                                                            |
+| Communications           | Hailing frequencies, identification, persistent local message queue with simulated delivery, combadge voice/data routing, relay selection/calibration                                                                                   |
+| Science / Visual Sensors | Animated procedural viewscreen, magnification, spectral filters, frame metadata capture, spectral analysis and field-tricorder surveys                                                                                                  |
+| Holodeck                 | Five programs, staged program start, end/arch controls, matrix resolution/recompile, safety interlock authorisation                                                                                                                     |
+| Chronometer              | Local/world clocks with IANA time zones, bidirectional stardate conversion, countdown timers and future alarms                                                                                                                          |
+| Calculator               | Safe parsed scientific arithmetic, powers, factorial, percent, trig, roots/logs, degree/radian switch, answer/memory, history                                                                                                           |
+| Sketchpad                | Touch/mouse drawing, seven LCARS colors, stroke width, eraser, undo, clear, local save/reload and PNG export                                                                                                                            |
+| Files                    | Browser-local virtual text filesystem, create/open/edit/save/rename, staged deletion, text downloads                                                                                                                                    |
+| Terminal                 | `help`, `ls`, `cat`, `touch`, `write`, `rm`, `clear`, `date`, `whoami`; shared virtual files, command history and ship commands; no eval or real OS shell                                                                               |
+| System Monitor           | Measured FPS, JS heap when available, logical cores, approximate device memory, connection data, optional battery telemetry, browser capabilities, operations log/export                                                                |
+| Tri-Grid                 | Solvable 5×5 Lights Out strategy puzzle, move count, five difficulty levels, saved best score                                                                                                                                           |
+| Blackjack                | Shuffled 52-card rounds, ace handling, hit/stand/double, dealer stands on 17, local training credits, rules                                                                                                                             |
+| Web Viewer               | HTTPS URL bar, sandboxed iframe, external-tab fallback, persistent bookmarks; many sites block framing                                                                                                                                  |
+| Personal Log             | Stardate-stamped entries, optional one-phrase dictation, archive/deletion, JSON export                                                                                                                                                  |
+| Crew Manifest            | Clearance-filtered fictional crew directory, duty assignments and search                                                                                                                                                                |
+| Access Terminal          | On-screen F1–F12, alphanumeric, punctuation, numeric and directional keys; inserts into the last focused input, shortcuts reference                                                                                                     |
+| Command Network          | Original bridge/PADD/tricorder/desk endpoints, clearance-checked station commands and console profile reassignment                                                                                                                      |
+| Standby                  | Slowly drifting clock, suspend/resume, microphone shutdown                                                                                                                                                                              |
+| Status / Settings        | Clearances 1–5 with staged officer login, theme, mute/volume, diagnostic links, shutdown/reinitialisation, attribution                                                                                                                  |
 
 Routes such as `#/engineering/warp-core` support browser back/forward and Pages deep links. Invalid routes fall back to the main display. Phone layout replaces the left rail with **STATION MENU**. Reduced motion follows the operating system preference. Focusable controls use visible keyboard focus.
 
@@ -87,6 +87,7 @@ Local data uses the original `lcars47.*` localStorage namespace. Original archiv
 Archive import: JSON array or `{ "records": [...] }`, at most 2 MB, 1,000 records **including existing local records**, supported sources, clearance 1–5, valid bounded strings/tags. Duplicate IDs are ignored; built-in records cannot be replaced. Invalid imports do not partially commit. Virtual text files are limited to 200 files / 100,000 characters each.
 
 Real, read-only public APIs (no API key):
+
 - **STAPI**: form-encoded POST `https://stapi.co/api/v1/rest/{character,episode,series}/search`; `name` for characters, `title` otherwise. Metadata only, not a generative Memory Alpha chatbot.
 - **Wikipedia**: REST page summaries at `https://en.wikipedia.org/api/rest_v1/page/summary/<title>`.
 - **Open-Meteo**: city geocoding, then current weather by latitude/longitude.

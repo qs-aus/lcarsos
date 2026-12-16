@@ -23,7 +23,6 @@ def main():
   print(f'PASS: {len(routes)} program routes rendered without uncaught or console errors')
   page.evaluate('L.state.clearance=5')
   examples=['open science','run diagnostics','scan sector','search crew manifest for Venn',"Computer, what are Sera's vital signs?",'Computer, reroute 5 percent power to shields','route status to helm','raise red alert','blue alert','clear alert']
-  # Initial core push may not yet register Science; parser functionality remains testable.
   for command in examples:
    page.evaluate('(q)=>L.command(q)',command)
    page.wait_for_timeout(25)
@@ -37,6 +36,24 @@ def main():
   assert page.evaluate('L.subject("Computer, what are Sera\\\'s vital signs?")')=='sera'
   assert page.evaluate('L.subject("What are James\\\'s vital signs?")')=='james'
   print('PASS: Sera punctuation / possessives / name-boundary regression and clearance gate')
+  page.evaluate('L.state.clearance=5')
+  prior=page.evaluate('L.state.chat.length')
+  page.evaluate('L.transcript("ordinary background conversation")')
+  assert page.evaluate('L.state.chat.length')==prior
+  page.evaluate('L.transcript("Computer"); L.transcript("what are Sera\\\'s vital signs?")')
+  assert '68 bpm' in page.evaluate('L.state.lastResponse')
+  # Only final recognition results execute. This is a browser API contract mock.
+  page.evaluate("""() => {
+    window.SpeechRecognition=class {start(){window.testRecognition=this}stop(){this.onend?.()}};
+    L.voice(true);
+    const interim=[{0:{transcript:'Computer, lower shields'},isFinal:false}];
+    window.testRecognition.onresult({resultIndex:0,results:interim});
+  }""")
+  assert page.evaluate('L.state.shields[0]')==100
+  page.evaluate("""() => { window.testRecognition.onresult({resultIndex:0,results:[{0:{transcript:'Computer, what are Sera’s vital signs?'},isFinal:true}]});L.stopVoice(); }""")
+  assert '68 bpm' in page.evaluate('L.state.lastResponse')
+  print('PASS: opt-in wake word, background speech ignored, complete/final utterance boundaries')
+
   page.evaluate('L.state.clearance=5; L.audio.events=[]; L.alertSequence("red")')
   page.locator('#sequence-next').click()
   page.locator('#sequence-next').click()
