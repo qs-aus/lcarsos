@@ -1,193 +1,29 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#080b13">
-    <title>LCARS — Operations Console</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <main class="console" aria-label="LCARS operations console">
-      <header class="topbar">
-        <div class="brand">
-          <span class="brand-mark" aria-hidden="true">L</span>
-          <div>
-            <p class="eyebrow">Long-range command interface</p>
-            <h1>LCARS <span>47</span></h1>
-          </div>
-        </div>
-        <div class="ship-id">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span id="connection-label">SYSTEM ONLINE</span>
-          <span class="ship-divider"></span>
-          <span>USS WAYFARER</span>
-          <span class="ship-divider"></span>
-          <span>NX-74209</span>
-        </div>
-        <button class="icon-button" id="sound-toggle" type="button" aria-pressed="false" title="Toggle interface sounds">
-          <span aria-hidden="true">♫</span><span class="sound-label">SOUND OFF</span>
-        </button>
-      </header>
-
-      <div class="console-layout">
-        <aside class="sidebar" aria-label="Primary navigation">
-          <div class="nav-cap">COMMAND</div>
-          <nav class="nav-list">
-            <button class="nav-item active" data-view="overview"><span class="nav-index">01</span> Overview</button>
-            <button class="nav-item" data-view="systems"><span class="nav-index">02</span> Systems</button>
-            <button class="nav-item" data-view="navigation"><span class="nav-index">03</span> Navigation</button>
-            <button class="nav-item" data-view="science"><span class="nav-index">04</span> Science</button>
-            <button class="nav-item" data-view="communications"><span class="nav-index">05</span> Communications</button>
-            <button class="nav-item" data-view="archive"><span class="nav-index">06</span> Archive</button>
-            <button class="nav-item" data-view="stations"><span class="nav-index">07</span> Stations</button>
-            <button class="nav-item" data-view="computer"><span class="nav-index">08</span> Computer</button>
-          </nav>
-          <div class="sidebar-rule"></div>
-          <p class="sidebar-label">QUICK ACTIONS</p>
-          <button class="quick-action" id="alert-button"><span class="action-indicator"></span> Raise alert</button>
-          <button class="quick-action" id="diagnostic-button"><span class="action-indicator"></span> Run diagnostic</button>
-          <div class="sidebar-footer">
-            <span class="avatar">CM</span>
-            <div><strong id="operator-role">COMMAND</strong><small id="operator-clearance">Clearance level 5</small></div>
-            <span class="chevron">⌄</span>
-          </div>
-        </aside>
-
-        <section class="workspace">
-          <div class="page-heading">
-            <div>
-              <p class="eyebrow" id="view-kicker">COMMAND / STATUS</p>
-              <h2 id="view-title">Ship overview<span class="heading-period">.</span></h2>
-            </div>
-            <div class="time-block">
-              <span class="live-label"><span class="pulse"></span> LIVE UPTIME</span>
-              <strong id="clock">--:--:--</strong>
-              <span id="stardate">STARDATE 78124.6</span>
-            </div>
-          </div>
-
-          <form id="command-form" class="command-form">
-            <label for="command-input"><span class="command-kicker">COMMAND INPUT</span><span class="command-hint">TYPE A REQUEST OR USE VOICE</span></label>
-            <input id="command-input" name="command" autocomplete="off" placeholder="e.g. open science, run diagnostics, search crew manifest…" aria-label="Natural language command">
-            <button class="command-button voice-button" id="voice-button" type="button" aria-label="Start voice command">MIC</button>
-            <button class="command-button" type="submit">EXECUTE</button>
-          </form>
-
-          <div id="overview-view">
-          <section class="alert-strip" id="alert-strip" aria-live="polite">
-            <span class="alert-symbol">!</span>
-            <div><strong id="alert-title">ALL SYSTEMS NOMINAL</strong><span id="alert-copy">No priority alerts. All departments reporting within operating parameters.</span></div>
-            <span class="alert-code" id="alert-code">STATUS 00</span>
-          </section>
-
-          <section class="metrics-grid" aria-label="System metrics">
-            <article class="metric-card accent-orange">
-              <div class="metric-top"><span>WARP CORE</span><span class="metric-icon">◈</span></div>
-              <div class="metric-value"><strong>92.8</strong><span>%</span></div>
-              <div class="metric-foot"><span class="mini-dot"></span> Stable output</div>
-              <div class="meter"><span style="width: 92.8%"></span></div>
-            </article>
-            <article class="metric-card accent-blue">
-              <div class="metric-top"><span>SHIELDS</span><span class="metric-icon">⬡</span></div>
-              <div class="metric-value"><strong id="shield-value">100</strong><span>%</span></div>
-              <div class="metric-foot"><span class="mini-dot"></span><span id="shield-state">Full capacity</span></div>
-              <div class="meter"><span id="shield-meter" style="width: 100%"></span></div>
-            </article>
-            <article class="metric-card accent-pink">
-              <div class="metric-top"><span>HULL INTEGRITY</span><span class="metric-icon">▱</span></div>
-              <div class="metric-value"><strong>98.4</strong><span>%</span></div>
-              <div class="metric-foot"><span class="mini-dot"></span> Nominal</div>
-              <div class="meter"><span style="width: 98.4%"></span></div>
-            </article>
-            <article class="metric-card accent-yellow">
-              <div class="metric-top"><span>CREW COMPLEMENT</span><span class="metric-icon">◎</span></div>
-              <div class="metric-value"><strong>642</strong><span class="metric-unit"> / 650</span></div>
-              <div class="metric-foot"><span class="mini-dot"></span> 8 off-duty / away</div>
-              <div class="meter"><span style="width: 98.7%"></span></div>
-            </article>
-          </section>
-
-          <section class="content-grid">
-            <article class="panel ship-panel">
-              <div class="panel-heading">
-                <div><p class="eyebrow">FLIGHT SYSTEMS</p><h3>Vessel telemetry</h3></div>
-                <button class="subtle-button" id="telemetry-button" type="button">DETAILS <span>↗</span></button>
-              </div>
-              <div class="ship-visual" aria-label="Animated vessel telemetry visualization">
-                <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
-                <div class="scan-line"></div>
-                <div class="ship-silhouette"><span></span></div>
-                <span class="visual-label label-one">VECTOR 038.4</span>
-                <span class="visual-label label-two">RELATIVE MOTION</span>
-                <span class="visual-label label-three">SECTOR 001.7</span>
-                <div class="vector-dot"></div>
-              </div>
-              <div class="telemetry-row">
-                <div><span class="telemetry-key">POSITION</span><strong>ALPHA QUADRANT</strong></div>
-                <div><span class="telemetry-key">VELOCITY</span><strong>WARP 6.2</strong></div>
-                <div><span class="telemetry-key">HEADING</span><strong>038 MARK 4</strong></div>
-              </div>
-            </article>
-
-            <article class="panel systems-panel">
-              <div class="panel-heading">
-                <div><p class="eyebrow">DECK STATUS</p><h3>Department systems</h3></div>
-                <span class="live-pill"><span class="pulse"></span> LIVE</span>
-              </div>
-              <div class="system-list">
-                <div class="system-row"><span class="system-glyph glyph-orange">◉</span><div class="system-info"><strong>Propulsion</strong><small>Warp drive online</small></div><span class="system-value">92.8%</span><span class="system-status">NOMINAL</span></div>
-                <div class="system-row"><span class="system-glyph glyph-blue">⬡</span><div class="system-info"><strong>Deflector shields</strong><small>Forward array active</small></div><span class="system-value" id="shield-row-value">100%</span><span class="system-status">NOMINAL</span></div>
-                <div class="system-row"><span class="system-glyph glyph-pink">⌁</span><div class="system-info"><strong>Life support</strong><small>Atmosphere balanced</small></div><span class="system-value">100%</span><span class="system-status">NOMINAL</span></div>
-                <div class="system-row"><span class="system-glyph glyph-yellow">⌖</span><div class="system-info"><strong>Navigation</strong><small>Stellar cartography ready</small></div><span class="system-value">READY</span><span class="system-status">ONLINE</span></div>
-                <div class="system-row"><span class="system-glyph glyph-green">⌁</span><div class="system-info"><strong>Communications</strong><small>Subspace array linked</small></div><span class="system-value">ACTIVE</span><span class="system-status">ONLINE</span></div>
-              </div>
-              <button class="panel-link" data-view="systems" type="button">OPEN SYSTEMS CONTROL <span>→</span></button>
-            </article>
-          </section>
-
-          <section class="bottom-grid">
-            <article class="panel log-panel">
-              <div class="panel-heading">
-                <div><p class="eyebrow">SHIPWIDE NETWORK</p><h3>Operations log</h3></div>
-                <button class="subtle-button" id="clear-log" type="button">CLEAR</button>
-              </div>
-              <div class="log-list" id="log-list" aria-live="polite">
-                <div class="log-entry"><time>22:41:08</time><span class="log-tag tag-green">INFO</span><p>All primary systems reporting nominal status.</p></div>
-                <div class="log-entry"><time>22:39:42</time><span class="log-tag tag-blue">NAV</span><p>Stellar cartography data refreshed for current sector.</p></div>
-                <div class="log-entry"><time>22:35:17</time><span class="log-tag tag-yellow">CREW</span><p>Shift rotation complete. Deck 4 operations staffed.</p></div>
-              </div>
-            </article>
-            <article class="panel control-panel">
-              <div class="panel-heading">
-                <div><p class="eyebrow">TACTICAL</p><h3>Shield controls</h3></div>
-                <span class="control-state" id="control-state">ACTIVE</span>
-              </div>
-              <div class="shield-control">
-                <div class="shield-readout"><span>SHIELD STRENGTH</span><strong id="shield-control-value">100<span>%</span></strong></div>
-                <input id="shield-slider" type="range" min="0" max="100" value="100" aria-label="Shield strength">
-                <div class="range-labels"><span>MINIMUM</span><span>MAXIMUM</span></div>
-                <div class="control-actions">
-                  <button class="action-button secondary" id="recharge-button" type="button">RECHARGE</button>
-                  <button class="action-button primary" id="shield-toggle" type="button">LOWER SHIELDS</button>
-                </div>
-                <p class="control-note" id="shield-note">Adjustable with command authorization.</p>
-              </div>
-            </article>
-          </section>
-          </div>
-          <section class="module-view" id="module-view" hidden aria-live="polite"></section>
-
-          <footer class="footerbar">
-            <span>LCARS OPERATIONS INTERFACE <span class="footer-sep">/</span> BUILD 47.2.1</span>
-            <span>SECURE CHANNEL <span class="secure-mark">●</span> ENCRYPTED</span>
-            <span>© WAYFARER SYSTEMS</span>
-          </footer>
-        </section>
-      </div>
-      <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    </main>
-    <script src="app.js"></script>
-  </body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><title>LCARS OS · USS Wayfarer</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css"></head>
+<body data-theme="voyager">
+<a class="skip" href="#workspace">SKIP TO CONSOLE</a>
+<div id="boot" class="overlay"><div class="boot-content"><svg viewBox="0 0 200 200" class="emblem" aria-label="Original exploration emblem"><circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 9"/><path d="M100 25 157 164 100 127 43 164Z" fill="none" stroke="currentColor" stroke-width="7"/><path d="m100 58 9 30 31 2-25 19 8 30-23-19-24 19 9-30-25-19 31-2Z" fill="currentColor"/></svg><h1>LCARS <span>OS</span></h1><p>LIBRARY COMPUTER ACCESS / RETRIEVAL SYSTEM</p><p id="boot-text">COMMAND NETWORK · USS WAYFARER · NX-74209</p><div class="boot-progress"><i></i></div><button id="initialise">TOUCH TO INITIALISE <b>47</b></button><small>LOCAL STARSHIP SIMULATION · SOUND ENABLED ON TOUCH</small></div></div>
+<div id="standby" class="overlay" hidden><div class="standby-drift"><div class="standby-clock">00:00:00</div><h2>LCARS · STANDBY</h2><button data-a="resume">RESUME OPERATIONS <b>01</b></button></div></div>
+<div class="console-shell">
+ <header class="masthead"><div class="corner-cap"><span>LCARS</span><strong>47</strong></div><div class="ship-title"><h1>U.S.S. WAYFARER</h1><div id="header-time">COMMAND NETWORK</div></div><nav class="global-nav" aria-label="Console controls"><button data-go="home">MAIN</button><button data-a="suspend">SUSPEND</button><button data-a="fullscreen">FULL SCREEN</button><button data-a="theme">THEME</button><button data-go="computer">COMMAND</button><button data-go="settings">STATUS</button></nav></header>
+ <div class="top-elbow"><span></span><i></i><i></i><i></i><i></i><em>COMPUTER ACCESS  •  74209</em></div>
+ <button class="mobile-menu" data-a="menu" aria-expanded="false">STATION MENU ▾</button>
+ <aside class="rail"><div class="rail-head">02-4548</div><nav id="rail-nav" aria-label="Primary stations"></nav><div class="rail-fill"><span>−2960456</span></div><button data-go="settings/access">ACCESS <b id="clearance-label">05</b></button><div class="rail-end">LCARS / 01</div></aside>
+ <main id="workspace" tabindex="-1"><div class="page-heading"><div><span id="section-label">COMMAND / BRIDGE</span><h2 id="page-title">MASTER SITUATION DISPLAY</h2></div><button id="condition" data-go="tactical/alerts">CONDITION GREEN <b>00</b></button></div><nav id="subnav" aria-label="Program sections"></nav><div id="screen"></div></main>
+ <footer class="command-dock"><div class="dock-cap">47</div><form id="command-form"><label for="command-input">COMPUTER ACCESS</label><input id="command-input" autocomplete="off" placeholder='Computer, report ship status…' maxlength="300"><button type="submit">EXECUTE</button><button type="button" data-a="voice">MIC</button><button type="button" data-a="keyboard">KEYS</button></form><div id="ticker">SYSTEM INITIALISATION COMPLETE</div></footer>
+</div>
+<div id="toast" role="status"></div><dialog id="sequence"><form method="dialog" id="sequence-form"><div class="sequence-bar">COMMAND AUTHORISATION <span id="sequence-count"></span></div><h2 id="sequence-title"></h2><div id="sequence-step"></div><p id="sequence-error" role="alert"></p><div class="actions"><button type="button" id="sequence-cancel">CANCEL</button><button type="submit" id="sequence-next">CONFIRM</button></div><small>TRAINING SIMULATION · NO REAL SHIP SYSTEMS</small></form></dialog>
+<div id="keyboard-panel" hidden></div>
+<script src="js/data.js"></script><script src="js/sound-data.js"></script><script src="js/core.js"></script><script src="js/visuals.js"></script><script src="js/commands.js"></script>
+<script src="js/programs/astrometrics.js"></script>
+<script src="js/programs/computer.js"></script>
+<script src="js/programs/crew.js"></script>
+<script src="js/programs/database.js"></script>
+<script src="js/programs/engineering.js"></script>
+<script src="js/programs/home.js"></script>
+<script src="js/programs/long-range-scan.js"></script>
+<script src="js/programs/medical.js"></script>
+<script src="js/programs/navigation.js"></script>
+<script src="js/programs/science.js"></script>
+<script src="js/programs/stations.js"></script>
+<script src="app.js"></script></body></html>
