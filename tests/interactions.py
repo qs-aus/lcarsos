@@ -94,7 +94,7 @@ def main():
   page.locator('#keyboard-panel [data-key="Q"]').click();page.locator('#keyboard-panel [data-key="SPACE"]').click();page.locator('#keyboard-panel [data-key="1"]').first.click()
   expect(page.locator('#keyboard-demo')).to_have_value('q 1');page.locator('#keyboard-panel [data-a="keyboard-close"]').click()
   print('PASS: shared filesystem create/edit/read/write/rename, staged delete/cancel, focused-input tactile keyboard')
-  go('navigation/plot');fill('nav-destination','Kestrel');fill('nav-heading',123);fill('nav-mark',7);fill('nav-warp',6.2);fill('nav-distance',12.4);click('course-engage');sequence([None,None,'ENGAGE-47'])
+  go('navigation/plot');click('nav-holo');expect(page.locator('#helm-map')).to_have_class('display holo-preview');click('nav-holo');fill('nav-destination','Kestrel');fill('nav-heading',123);fill('nav-mark',7);fill('nav-warp',6.2);fill('nav-distance',12.4);click('course-engage');sequence([None,None,'ENGAGE-47'])
   assert page.evaluate('L.state.engaged && L.state.heading===123')
   go('navigation/keypad')
   for k in ['0','5','0','0','7','5','SET']:page.locator(f'#screen [data-key="{k}"]').click()
@@ -129,6 +129,7 @@ def main():
   go('web-viewer/viewer');fill('web-url','https://example.com/');click('web-save');go('web-viewer/bookmarks');expect(page.locator('#screen')).to_contain_text('https://example.com/')
   print('PASS: scientific calculator, stardate conversion, timed alarm, drawing, personal logs, puzzle, blackjack, bookmarks')
   go('settings/access');click('access-guest');assert page.evaluate('L.state.clearance')==1
+  go('medical/biobed');assert '631' not in page.locator('#screen').inner_text();assert page.locator('#biobed').count()==0;go('settings/access')
   page.select_option('#access-officer','5');click('access-login');sequence([None,'OKAFOR-5']);assert page.evaluate('L.state.clearance')==5
   page.locator('.global-nav [data-a="theme"]').click();theme=page.evaluate('L.state.theme')
   page.reload();boot();assert page.evaluate('L.state.theme')==theme;assert page.evaluate('L.state.files["/notes/shell.txt"]')=='Written in shell';assert page.evaluate('L.state.localRecords.some(r=>r.title==="Bridge note")')

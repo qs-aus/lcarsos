@@ -1752,3 +1752,8 @@ body[data-alert="yellow"] {
     transform: translateY(-7px);
   }
 }
+
+.holo-preview {
+  transform: perspective(600px) rotateX(18deg) scale(0.95);
+  filter: hue-rotate(20deg) brightness(1.2);
+}

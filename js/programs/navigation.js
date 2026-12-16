@@ -1,6 +1,7 @@
 (() => {
   const { state: S, panel, row, btn, input, select, val } = L;
-  let buffer = "";
+  let buffer = "",
+    holo = false;
   L.warpSpeed = (w) => {
     w = Number(w);
     if (w <= 0 || w >= 10) return 0;
@@ -56,7 +57,7 @@
     (sub) => {
       if (sub === "plot")
         L.screen(
-          `<div class="grid">${panel("Helm chart", `<canvas class="display" id="helm-map" aria-label="Helm star chart"></canvas>${row("COURSE", S.engaged ? "ENGAGED" : "AWAITING CONFIRMATION")}${row("HEADING", `${S.heading} MARK ${S.mark}`)}`, "blue")}${panel("Flight plan", `${input("nav-destination", "Destination", S.destination)}${input("nav-distance", "Distance in light-years", S.distance, "number")}<div class="grid equal"><div>${input("nav-heading", "Heading 000–359", S.heading, "number")}</div><div>${input("nav-mark", "Mark −90 to +90", S.mark, "number")}</div></div>${input("nav-warp", "Warp factor 0–9.99", S.warp, "number")}<div class="actions">${btn("PLOT / ENGAGE", "course-engage")}${btn("ALL STOP", "all-stop")}${btn("ASTROMETRICS", "nav-atlas")}</div>`)}</div>`,
+          `<div class="grid">${panel("Helm chart", `<canvas class="display ${holo ? "holo-preview" : ""}" id="helm-map" aria-label="Helm star chart"></canvas>${row("COURSE", S.engaged ? "ENGAGED" : "AWAITING CONFIRMATION")}${row("HEADING", `${S.heading} MARK ${S.mark}`)}<div class="actions"><button data-a="nav-holo" aria-pressed="${holo}">${holo ? "DISABLE" : "ENABLE"} HOLO-PLOT PREVIEW</button></div>`, "blue")}${panel("Flight plan", `${input("nav-destination", "Destination", S.destination)}${input("nav-distance", "Distance in light-years", S.distance, "number")}<div class="grid equal"><div>${input("nav-heading", "Heading 000–359", S.heading, "number")}</div><div>${input("nav-mark", "Mark −90 to +90", S.mark, "number")}</div></div>${input("nav-warp", "Warp factor 0–9.99", S.warp, "number")}<div class="actions">${btn("PLOT / ENGAGE", "course-engage")}${btn("ALL STOP", "all-stop")}${btn("ASTROMETRICS", "nav-atlas")}</div>`)}</div>`,
         );
       else if (sub === "warp")
         L.screen(
@@ -120,6 +121,16 @@
     S.warp = 0;
     L.notify("All stop. Warp field disengaged.", "NAV");
     L.render();
+  });
+  L.on("nav-holo", () => {
+    holo = !holo;
+    L.render();
+    L.notify(
+      holo
+        ? "Holographic chart preview enabled."
+        : "Holographic chart preview disabled.",
+      "NAV",
+    );
   });
   L.on("nav-atlas", () => L.go("astrometrics"));
   L.on("warp-calculate", () => {
