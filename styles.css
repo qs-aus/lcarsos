@@ -1737,3 +1737,18 @@ body[data-alert="yellow"] {
     max-height: 290px;
   }
 }
+
+.data-grid span {
+  animation: number-scroll 7s linear infinite;
+}
+.data-grid span:nth-child(3n) {
+  animation-delay: -2s;
+}
+@keyframes number-scroll {
+  from {
+    transform: translateY(5px);
+  }
+  to {
+    transform: translateY(-7px);
+  }
+}

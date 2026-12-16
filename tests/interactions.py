@@ -116,6 +116,7 @@ def main():
   go('science/survey');click('survey-run');expect(page.locator('#survey-output')).to_contain_text('survey')
   go('long-range-scan/sweep');page.select_option('#scan-mode','Active');fill('scan-range',20);click('sensor-scan');expect(page.locator('#scan-output')).to_contain_text('Selected range: 20')
   print('PASS: holodeck, persistent message queue/combadge/hail, EMH, molecules, field survey and scan parameters')
+  go('system-monitor/overview');expect(page.locator('#browser-metrics')).to_contain_text('UPTIME');page.wait_for_timeout(1100);expect(page.locator('#browser-metrics')).to_contain_text('FPS');assert page.locator('#performance-chart').get_attribute('aria-label')=='Measured FPS, heap and network history'
   go('calculator/calculator');fill('calc-expression','sin(30)+sqrt(81)');page.locator('#calc-expression').press('Enter');expect(page.locator('#calc-result')).to_have_text('9.5')
   assert page.evaluate('L.calculate("2^3^2")')==512
   go('chronometer/converter');fill('stardate-date','1987-01-01T00:00');click('stardate-convert');expect(page.locator('#stardate-result')).to_contain_text('41000.0')

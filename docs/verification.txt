@@ -1,0 +1,48 @@
+BASE @1914da1:
+No baseline test suite or lint configuration.
+README Sera command, clearance 5: No matching vital-sign record was found in the local medical index.
+EXPECTED: resting pulse 68 bpm. FAIL
+
+HEAD / final verification:
+JavaScript syntax:
+PASS: all JavaScript syntax checks
+
+PASS: 78 program routes rendered without uncaught or console errors
+PASS: Sera punctuation / possessives / name-boundary regression and clearance gate
+PASS: opt-in wake word, background speech ignored, complete/final utterance boundaries
+PASS: staged red alert / wrong-code denial / final commit / rising and confirm audio events
+PASS: power conservation / protected life support / no partial transaction
+PASS: file:// boot and all checks; zero browser console errors
+
+PASS: engineering intermix, fluctuation/recovery, calibration, staged power, teams and shields
+PASS: notes/XSS escaping, archive import/dedup/cap/atomic rejection, all STAPI POST contracts
+PASS: Computer STAPI/Wikipedia/weather results and actual request-based reachability UI using fixtures
+PASS: shared filesystem create/edit/read/write/rename, staged delete/cancel, focused-input tactile keyboard
+PASS: helm engagement/keypad, map controls, tactical lock/phasers/torpedoes, self-destruct/abort, core ejection
+PASS: holodeck, persistent message queue/combadge/hail, EMH, molecules, field survey and scan parameters
+PASS: scientific calculator, stardate conversion, timed alarm, drawing, personal logs, puzzle, blackjack, bookmarks
+PASS: staged clearance login, persistence/reload, hash history, phone layouts/menu, suspend/resume/shutdown, zero console errors
+
+Formatter:
+Checking formatting...
+All matched files use Prettier code style!
+
+Live external reachability (browser CORS, 2026-12-16):
+[
+  {
+    "name": "STAPI",
+    "reachable": true,
+    "summary": "1 series returned"
+  },
+  {
+    "name": "Wikipedia",
+    "reachable": true,
+    "summary": "Star Trek"
+  },
+  {
+    "name": "Open-Meteo",
+    "reachable": true,
+    "summary": "Paris"
+  }
+]
+No build step, standalone linter or typechecker configured. Physical microphone/speakers not tested.
