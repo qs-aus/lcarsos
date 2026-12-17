@@ -1812,3 +1812,196 @@ body[data-alert="yellow"] {
   outline: 2px solid #fff;
   outline-offset: 1px;
 }
+
+/* One-screen consoles: the data bay inside each reference console where its
+ * sub-systems and every other function a control points at open inline. */
+.rs-bay {
+  --bay-frame: var(--tan);
+  --bay-bar: var(--blue);
+  --bay-title: var(--accent);
+  --bay-text: var(--text);
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  color: var(--bay-text);
+  border-left: 7px solid var(--bay-frame);
+  border-bottom: 5px solid var(--bay-frame);
+  border-radius: 0 0 0 22px;
+  overflow: hidden;
+  font-size: 13px;
+}
+.rs-bay.docked {
+  position: relative;
+  min-height: 0;
+}
+.rs-overlaid .rs-under {
+  display: none;
+}
+.rs-bay-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  height: 24px;
+  flex: none;
+  margin-left: -7px;
+}
+.rs-bay-cap {
+  width: 20px;
+  background: var(--bay-bar);
+  border-radius: 12px 0 0 12px;
+  flex: none;
+}
+.rs-bay-bar h4 {
+  margin: 0;
+  padding: 0 6px;
+  align-self: center;
+  color: var(--bay-title);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.rs-bay-fill {
+  flex: 1 1 30px;
+  min-width: 30px;
+  background: var(--bay-frame);
+  color: #000;
+  font-size: 11px;
+  text-align: right;
+  padding: 7px 6px 0 0;
+  line-height: 1;
+  overflow: hidden;
+}
+.rs-bay-close.rs-bay-close {
+  flex: none;
+  min-height: 0;
+  height: auto;
+  padding: 0 14px 0 10px;
+  border-radius: 0 12px 12px 0;
+  background: var(--bay-bar);
+  color: #000;
+  font-size: 12px;
+}
+.rs-bay-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 6px 8px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bay-frame) #000;
+}
+.rs-bay-body > .grid,
+.rs-bay-body .grid {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px 12px;
+}
+.rs-bay-body .panel {
+  border: 0;
+  border-left: 4px solid var(--bay-bar);
+  border-top: 3px solid var(--bay-bar);
+  border-radius: 10px 0 0 0;
+  padding: 5px 8px 6px 9px;
+  background: transparent;
+}
+.rs-bay-body .panel:nth-child(2n) {
+  border-color: var(--bay-frame);
+}
+.rs-bay-body .panel-title {
+  margin-bottom: 4px;
+  gap: 8px;
+}
+.rs-bay-body .panel h3 {
+  font-size: 14px;
+  color: var(--bay-title);
+  margin: 0;
+}
+.rs-bay-body .panel-title span {
+  color: var(--bay-frame);
+  font-size: 10px;
+}
+.rs-bay-body .panel > p,
+.rs-bay-body p {
+  font-family: inherit;
+  font-size: 11px;
+  color: var(--bay-text);
+  opacity: 0.85;
+  margin: 4px 0;
+}
+.rs-bay-body .row {
+  padding: 2px 0;
+  font-size: 12px;
+  gap: 8px;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+.rs-bay-body .row strong {
+  color: var(--bay-title);
+}
+.rs-bay-body .meter {
+  height: 6px;
+  margin: 2px 0 5px;
+}
+.rs-bay-body .meter i {
+  background: var(--bay-bar);
+}
+.rs-bay-body .actions {
+  gap: 4px;
+  margin-top: 6px;
+}
+.rs-bay-body button {
+  min-height: 22px;
+  padding: 2px 11px;
+  font-size: 11px;
+  border-radius: 11px;
+  background: var(--bay-bar);
+  color: #000;
+}
+.rs-bay-body .actions button:nth-child(2n) {
+  background: var(--bay-frame);
+}
+.rs-bay-body .actions button.danger,
+.rs-bay-body button.danger {
+  background: var(--red);
+}
+.rs-bay-body label {
+  font-size: 11px;
+  margin: 3px 0 1px;
+  color: var(--bay-frame);
+}
+.rs-bay-body input,
+.rs-bay-body select,
+.rs-bay-body textarea {
+  min-height: 24px;
+  padding: 2px 6px;
+  font-size: 12px;
+  border-bottom-color: var(--bay-frame);
+}
+.rs-bay-body .data-grid {
+  font-size: 9px;
+  gap: 2px 4px;
+  color: var(--bay-frame);
+}
+.rs-bay-body canvas {
+  max-width: 100%;
+}
+.rs-bay-body .terminal {
+  font-size: 11px;
+  max-height: 160px;
+}
+.rs-bay.docked .rs-bay-body {
+  overflow: visible;
+}
+.rs-bay-body {
+  overflow-x: hidden;
+}
+.rs-bay-body .grid > *,
+.rs-bay-body .panel > * {
+  min-width: 0;
+  max-width: 100%;
+}

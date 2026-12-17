@@ -637,6 +637,9 @@ ${rect(166.5, 237, 45, 31, "#e2986a", 1, 2)}${rect(172, 242, 33, 15, "#8f8cc8", 
   L.refScreen.define("astrometrics", {
     w: 629,
     h: 317,
+    // Data bay: where sub-systems and other functions open (reference px).
+    bay: [64, 40, 400, 240],
+    bayColors: { frame: "#3191ff", bar: "#5aa8ff", title: "#f2c8a4", text: "#cfe0ff" },
     title: "Astrometrics galaxy map",
     bg: "#000",
     palette: {

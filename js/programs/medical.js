@@ -12,7 +12,7 @@
       ["emh", "EMH matrix"],
     ],
     (sub) => {
-      if (sub === "main" && L.refScreen.show("medical")) return;
+      if (L.refScreen.show("medical", sub) && sub === "main") return;
       if (sub === "biobed") {
         const authorized = S.clearance >= 4;
         L.screen(

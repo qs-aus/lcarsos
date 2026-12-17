@@ -17,7 +17,7 @@
     "PROPULSION / DECK 11",
     tabs,
     (sub) => {
-      if (sub === "main" && L.refScreen.show("engineering")) return;
+      if (L.refScreen.show("engineering", sub) && sub === "main") return;
       if (sub === "warp-core")
         L.screen(
           `<div class="grid">${panel("Matter / antimatter reaction", `<div class="core-layout ${S.coreOnline ? "" : "offline"}"><div class="warp-core"></div><div>${row("CORE OUTPUT", S.coreOnline ? "92.8%" : "OFFLINE")}${row("MAGNETIC CONTAINMENT", S.containment.toFixed(1) + "%")}${meter(S.containment)}${input("intermix", "M/AM intermix ratio (%)", S.intermix, "range")}${row("MATTER / ANTIMATTER", S.intermix + " / " + (100 - S.intermix))}${row("DILITHIUM MATRIX", "99.2% INTEGRITY")}${row("FUEL RESERVE", "78.4%")}</div></div><div class="actions">${btn("APPLY INTERMIX", "intermix")}${btn("SIMULATE FLUCTUATION", "fluctuate")}</div>`, "blue", "01 / CORE")}${panel("Containment control", `<div class="ring animate">47</div>${row("FIELD STATUS", S.containment > 95 ? "STABLE" : "DEGRADED")}${row("REACTION CHAMBER", S.coreOnline ? "CONTAINED" : "EJECTED")}${row("EJECTION PORT", "ARMED / LOCKED")}<p>Simulation only. Ejection takes three explicit confirmations. Training code is displayed during authorisation.</p><div class="actions">${btn("EJECT WARP CORE", "eject", "danger")}${btn("RESTORE SIMULATION", "restore-core")}</div>`, "red", "02 / SAFETY")}</div>`,

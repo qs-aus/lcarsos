@@ -116,8 +116,11 @@ def main():
    assert page.evaluate("document.body.style.getPropertyValue('--blue')")!='',sid
    page.locator(f'#rs-{sid} [data-go="{target}"]').first.click();page.wait_for_timeout(60)
    assert page.evaluate('location.hash').endswith(target),(sid,page.evaluate('location.hash'))
-   assert 'refScreen' not in page.evaluate('Object.keys(document.body.dataset)'),sid
-   assert page.evaluate("document.body.style.getPropertyValue('--blue')")=='',sid
+   # One screen: the sub-system opens inside the same console, palette kept.
+   expect(page.locator('#rs-'+sid)).to_be_visible();assert page.evaluate('document.body.dataset.refScreen')==sid,sid
+   assert page.locator(f'#rs-bay-{sid}').get_attribute('data-bay')==target,sid
+  go('home');assert 'refScreen' not in page.evaluate('Object.keys(document.body.dataset)')
+  assert page.evaluate("document.body.style.getPropertyValue('--blue')")==''
   go('engineering/main');page.locator('#rs-engineering [data-a="eject"]').click();sequence(['RHEE-47',None,None]);assert not page.evaluate('L.state.coreOnline')
   page.locator('#rs-engineering [data-a="restore-core"]').click();page.wait_for_timeout(100);assert page.evaluate('L.state.coreOnline')
   page.set_viewport_size({'width':390,'height':844})

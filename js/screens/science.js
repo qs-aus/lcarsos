@@ -612,6 +612,9 @@
   L.refScreen.define("science", {
     w: 550,
     h: 360,
+    // Data bay: where sub-systems and other functions open (reference px).
+    bay: [131, 100, 212, 156],
+    bayColors: { frame: "#d8a66b", bar: "#a8c0e0", title: "#f0c414", text: "#ede6c6" },
     title: "Science II / Long range sensor scan 3882",
     bg: "#000",
     palette: {

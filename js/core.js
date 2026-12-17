@@ -133,6 +133,7 @@ window.L = (() => {
   const programs = {},
     handlers = {},
     cleanups = [];
+  let screenTarget = null;
   let route = { id: "home", sub: "" },
     toastTimer,
     seq = null,
@@ -317,6 +318,7 @@ window.L = (() => {
     cleanups.push(fn);
   }
   function render() {
+    screenTarget = null;
     while (cleanups.length) {
       try {
         cleanups.pop()();
@@ -330,8 +332,10 @@ window.L = (() => {
     $("#workspace").scrollTop = 0;
     $("#page-title").textContent = p.name;
     $("#section-label").textContent = p.section;
+    // One-screen programs: every sub-system opens inside the reference console,
+    // so they carry no separate tab strip.
     $("#subnav").innerHTML =
-      p.tabs.length > 1
+      p.tabs.length > 1 && !L.refScreen?.defs?.[id]
         ? p.tabs
             .map(
               ([k, n]) =>
@@ -351,7 +355,12 @@ window.L = (() => {
     $(".mobile-menu").setAttribute("aria-expanded", "false");
   }
   function screen(html) {
-    $("#screen").innerHTML = html;
+    (screenTarget || $("#screen")).innerHTML = html;
+  }
+  // Redirect the next L.screen() calls of this render into a host element
+  // (a reference console's sub-system bay). Reset on every render.
+  function screenInto(el) {
+    screenTarget = el || null;
   }
   const btn = (label, action, cls = "") =>
     `<button type="button" class="${cls}" data-a="${esc(action)}">${label}</button>`;
@@ -651,6 +660,7 @@ window.L = (() => {
     sequence,
     cancelSequence,
     register,
+    screenInto,
     go,
     on,
     cleanup,
