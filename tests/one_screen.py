@@ -72,7 +72,16 @@ def main(proof=False):
                 bay = page.locator(f"#rs-bay-{pid}")
                 expect(bay).to_be_visible()
                 assert bay.get_attribute("data-bay") == f"{pid}/{sub}", (pid, sub)
-                assert bay.locator(".rs-bay-body").inner_text().strip(), (pid, sub)
+                assert (bay.text_content() or "").strip(), (pid, sub)
+                # A composition, not the old restyled form: no raw form
+                # controls, boxed panels or body-text paragraphs in the bay.
+                if not page.evaluate("(id)=>!!L.refScreen.comps[id]", pid):
+                    n += 1
+                    continue  # TEMP until every console is composed
+                assert bay.get_attribute("class") == "rs-comp", (pid, sub, "not a composition")
+                raw = bay.locator("select, textarea, input:not([type=hidden]), .panel, p, canvas").count()
+                assert raw == 0, (pid, sub, raw)
+                assert bay.locator(".rs-bay-close").count() == 1, (pid, sub, "MAIN")
                 n += 1
         print(f"PASS: {n} sub-system routes open inside their console, no tab strip")
 
@@ -91,10 +100,10 @@ def main(proof=False):
             # Controls inside each bay (including guest functions) also stay put.
             for sub in tabs[pid][1:]:
                 go(f"{pid}/{sub}")
-                gos = page.locator(f"#rs-bay-{pid} .rs-bay-body [data-go]")
+                gos = page.locator(f"#rs-bay-{pid} [data-go]")
                 for j in range(gos.count()):
                     go(f"{pid}/{sub}")
-                    b = page.locator(f"#rs-bay-{pid} .rs-bay-body [data-go]").nth(j)
+                    b = page.locator(f"#rs-bay-{pid} [data-go]").nth(j)
                     if not b.is_visible():
                         continue
                     b.click()
@@ -155,8 +164,11 @@ def main(proof=False):
         mounted("engineering", "power transfer")
         go("engineering/main")
         hit("engineering", "MATTER")
-        page.select_option("#shield-facing", "forward")
-        page.locator("#shield-level").fill("70")
+        step = lambda pid, key, d, n=1: [page.locator(f'#rs-bay-{pid} [data-a="rs-step"][data-for="{key}"][data-dir="{d}"]').click() for _ in range(n)]
+        step("engineering", "shield-facing", 1)
+        step("engineering", "shield-level", -1, 6)
+        assert page.input_value("#shield-facing") == "forward"
+        assert page.input_value("#shield-level") == "70"
         act("engineering", "shield-apply")
         assert page.evaluate("L.state.shields[0]") == 70
         act("engineering", "shield-raise")
@@ -191,7 +203,7 @@ def main(proof=False):
                 go(f"{pid}/{sub}")
                 page.wait_for_timeout(60)
                 assert page.evaluate("document.documentElement.scrollWidth<=window.innerWidth"), (pid, sub)
-                box = page.locator(f"#rs-bay-{pid}").bounding_box()
+                box = page.locator(f"#rs-{pid} .rs-compwrap, #rs-bay-{pid}").first.bounding_box()
                 assert box["x"] >= -1 and box["x"] + box["width"] <= 391, (pid, sub, box)
         page.set_viewport_size({"width": 1366, "height": 768})
         print("PASS: every sub-system fits a 390px phone")

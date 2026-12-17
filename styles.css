@@ -2005,3 +2005,45 @@ body[data-alert="yellow"] {
   min-width: 0;
   max-width: 100%;
 }
+
+/* Sub-system compositions (js/subs/<id>.js): drawn in the console's own
+ * reference pixel space over its data region, at the console's scale. */
+.rs-compwrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.rs-compwrap.docked {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+}
+.rs-comp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.rs-comp-body {
+  position: absolute;
+  inset: 0;
+}
+.rs-comp .rs-hit {
+  pointer-events: auto;
+}
+.rs-comp .rs-hit:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+.rs-out {
+  position: absolute;
+  overflow: hidden;
+  white-space: pre-line;
+  font-family: Antonio, "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
