@@ -461,6 +461,9 @@ ${grid}`;
   L.refScreen.define("tactical", {
     w: 649,
     h: 472,
+    // Data bay: where sub-systems and other functions open (reference px).
+    bay: [124, 182, 490, 226],
+    bayColors: { frame: "var(--peach)", bar: "var(--lilac)", title: "var(--lilac)", text: "#eaeaff" },
     title: "Starfleet tactical intelligance analysis",
     bg: "#000",
     palette: {

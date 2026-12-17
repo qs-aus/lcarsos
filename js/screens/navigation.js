@@ -418,6 +418,9 @@
   L.refScreen.define("navigation", {
     w: 738,
     h: 390,
+    // Data bay: where sub-systems and other functions open (reference px).
+    bay: [96, 200, 634, 184],
+    bayColors: { frame: "#EEEFA1", bar: "#8DB7DD", title: "#EFD121", text: "#EEEFA1" },
     title: "Navigation / helm flight control",
     bg: "#000",
     palette: {

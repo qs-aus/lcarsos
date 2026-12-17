@@ -13,7 +13,7 @@
       ["course", "Course analysis"],
     ],
     (sub) => {
-      if (sub === "main" && L.refScreen.show("astrometrics")) return;
+      if (L.refScreen.show("astrometrics", sub) && sub === "main") return;
       if (sub === "chart")
         L.screen(
           `<div class="grid">${panel("Local stellar cartography", `<div class="canvas-wrap"><canvas class="display" id="star-map" aria-label="Pannable star chart"></canvas><div class="canvas-caption">DRAG TO PAN / SCROLL TO ZOOM / TAP TO SELECT</div></div><div class="actions">${btn("ZOOM +", "map-in")}${btn("ZOOM −", "map-out")}${btn("RECENTRE", "map-reset")}${btn("LONG-RANGE OVERLAY", "map-scan")}</div>`, "blue", "01 / STELLAR")}${panel("Selected stellar system", `<div id="star-detail"></div><div class="actions">${btn("PLOT COURSE", "star-course")}${btn("SCAN SYSTEM", "star-scan")}</div>`, "lilac", "02 / SPECTROGRAPH")}</div>`,

@@ -572,6 +572,9 @@
   L.refScreen.define("medical", {
     w: 565,
     h: 353,
+    // Data bay: where sub-systems and other functions open (reference px).
+    bay: [214, 178, 348, 127],
+    bayColors: { frame: "#3465ff", bar: "#5598fd", title: "#cdddfe", text: "#cdddfe" },
     title: "Sickbay / Patient biomedical scan 10-524876",
     bg: "#000",
     palette: {

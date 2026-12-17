@@ -139,6 +139,9 @@ ${[252.5, 255, 257.5, 277, 279.5, 282].map((x) => R(x, 157, 1.2, 10, "#858585"))
   L.refScreen.define("engineering", {
     w: 580,
     h: 325,
+    // Data bay: where sub-systems and other functions open (reference px).
+    bay: [156, 90, 252, 145],
+    bayColors: { frame: "#f1df6f", bar: "#9acefe", title: "#f8a20a", text: "#ffffcf" },
     title: "Engineering / USS Plymouth NCC-1865 warp core console",
     bg: "#000",
     palette: {

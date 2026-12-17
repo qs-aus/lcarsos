@@ -13,7 +13,7 @@
       ["destruct", "Command protocols"],
     ],
     (sub) => {
-      if (sub === "main" && L.refScreen.show("tactical")) return;
+      if (L.refScreen.show("tactical", sub) && sub === "main") return;
       if (sub === "defense")
         L.screen(
           `<div class="grid">${panel("Tactical situation", `<canvas class="display" id="tactical-scan" aria-label="Simulated tactical radar"></canvas>${row("TARGET LOCK", S.target || "NONE")}<div class="actions">${btn("ACQUIRE TARGET", "target-lock")}${btn("RELEASE LOCK", "target-release")}</div>`, "blue")}${panel("Defensive systems", S.shields.map((n, i) => row(["FORWARD", "AFT", "PORT", "STARBOARD", "DORSAL", "VENTRAL"][i], n + "%") + L.meter(n)).join("") + `<div class="actions">${btn("RAISE SHIELDS", "tactical-shields")}${btn("SHIELD CONTROL", "tactical-control")}</div>`)}</div>`,
