@@ -1,0 +1,9 @@
+{
+  "appId": "com.wayfarer.lcars",
+  "appName": "LCARS Wayfarer",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}
