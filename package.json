@@ -1,0 +1,19 @@
+{
+  "name": "lcars-wayfarer-os",
+  "version": "2.3.0",
+  "private": true,
+  "description": "LCARS-inspired interactive operations console simulator",
+  "scripts": {
+    "android:prepare": "node scripts/prepare-android.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.4.3",
+    "@capacitor/core": "7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.4.3"
+  }
+}
